@@ -6,7 +6,7 @@
 # that install skips.
 
 [tools]
-node = "24.20.0"
+node = "26.13.1"
 python = "3.14.7"
 uv = "0.12.13"
 "aqua:anthropics/claude-code" = "2.1.269"
