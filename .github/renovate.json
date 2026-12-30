@@ -20,9 +20,9 @@
     "helpers:pinGitHubActionDigests",
     "mergeConfidence:age-confidence-badges",
     "mergeConfidence:all-badges",
-    "github>ppat/renovate-presets#v1.0.0",
-    "github>ppat/renovate-presets:dev-tools#v1.0.0",
-    "github>ppat/renovate-presets:github-actions#v1.0.0"
+    "github>ppat/renovate-presets#v1.1.1",
+    "github>ppat/renovate-presets:dev-tools#v1.1.1",
+    "github>ppat/renovate-presets:github-actions#v1.1.1"
   ],
   "internalChecksFilter": "strict",
   "labels": ["pr-type:renovate"],
@@ -30,7 +30,7 @@
     {
       "description": [
         "Nothing this repository pins reaches a consumer: every tracked version is CI, lint or release tooling, and the skills pin nothing. So every update is `chore`, which release-please hides, on an internal scope. The shared presets type updates feat or fix by semver level on an empty scope and add '!' to majors; either would cut a release, the '!' a major one.",
-        "The type and scope are claimed for every update carrying a package name, with no matchUpdateTypes for an unnamed update type to fall through. The prefix is restated without '!'. All three sit after the presets, so a preset pin bump cannot change the header shape."
+        "The type and scope are claimed for every update carrying a package name, with no matchUpdateTypes for an unnamed update type to fall through. The prefix is restated so that the repository-level `chore(renovate):` prefix, which exists for the config-migration pull request, never reaches a package update. Renovate applies that prefix to every update whose matching rules set no prefix of their own, and the presets set one only for majors, `uses:` refs and pre-commit hooks. All three sit after the presets, so a preset pin bump cannot change the header shape."
       ],
       "commitMessagePrefix": "{{semanticCommitType}}({{semanticCommitScope}}):",
       "matchPackageNames": ["*"],
